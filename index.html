@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171923" />
+    <title>Desktop Companion</title>
+  </head>
+  <body>
+    <main id="app" aria-label="Desktop companion">
+      <section class="companion" aria-live="polite">
+        <button class="dismiss" id="dismiss" type="button" aria-label="Sembunyikan">×</button>
+        <div class="speech" id="speech">Hai! Aku siap menemanimu.</div>
+        <button class="character-button" id="character" type="button" aria-label="Ajak karakter berinteraksi">
+          <span class="character" aria-hidden="true">
+            <span class="ear ear-left"></span><span class="ear ear-right"></span>
+            <span class="face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="mouth"></i></span>
+            <span class="body"></span>
+          </span>
+        </button>
+        <div class="actions" id="actions">
+          <button type="button" data-message="Semangat! Satu langkah kecil juga berarti." >Semangat</button>
+          <button type="button" data-message="Aku di sini kalau kamu butuh teman." >Sapa</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
