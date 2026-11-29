@@ -9,18 +9,17 @@
   <body>
     <main id="app" aria-label="Desktop companion">
       <section class="companion" aria-live="polite">
+        <div class="drag-handle" data-tauri-drag-region aria-label="Pindahkan karakter">
+          <span data-tauri-drag-region></span>
+        </div>
         <button class="dismiss" id="dismiss" type="button" aria-label="Sembunyikan">×</button>
         <div class="speech" id="speech">Hai! Aku siap menemanimu.</div>
         <button class="character-button" id="character" type="button" aria-label="Ajak karakter berinteraksi">
-          <span class="character" aria-hidden="true">
-            <span class="ear ear-left"></span><span class="ear ear-right"></span>
-            <span class="face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="mouth"></i></span>
-            <span class="body"></span>
-          </span>
+          <span class="character" aria-hidden="true"></span>
         </button>
         <div class="actions" id="actions">
-          <button type="button" data-message="Semangat! Satu langkah kecil juga berarti." >Semangat</button>
-          <button type="button" data-message="Aku di sini kalau kamu butuh teman." >Sapa</button>
+          <button type="button" data-message="Semangat! Satu langkah kecil juga berarti.">Semangat</button>
+          <button type="button" data-message="Aku di sini kalau kamu butuh teman.">Sapa</button>
         </div>
       </section>
     </main>
