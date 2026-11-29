@@ -28,7 +28,15 @@ jobs:
         run: npm install
 
       - name: Generate Tauri icons
-        run: npx tauri icon public/character.png --fit contain
+        run: npx tauri icon public/character.png --output src-tauri/icons --fit contain
+
+      - name: Verify Windows icon
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "src-tauri/icons/icon.ico")) {
+            throw "Tauri did not create src-tauri/icons/icon.ico"
+          }
+          Get-Item "src-tauri/icons/icon.ico" | Format-List FullName,Length
 
       - name: Build Windows installer
         run: npm run tauri build
