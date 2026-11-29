@@ -3,19 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#171923" />
     <title>Desktop Companion</title>
   </head>
   <body>
     <main id="app" aria-label="Desktop companion">
       <section class="companion">
-        <div class="drag-handle" data-tauri-drag-region title="Tarik untuk memindahkan karakter"></div>
+        <div class="drag-handle" id="drag-handle" title="Tarik area kosong untuk memindahkan karakter"></div>
         <button class="dismiss" id="dismiss" type="button" aria-label="Sembunyikan">×</button>
-        <button class="character-button" id="character" type="button" aria-label="Karakter companion">
-          <span class="sprite-window" aria-hidden="true">
-            <img class="sprite-sheet" src="/character.png" alt="" draggable="false" />
-          </span>
-        </button>
+        <div class="character-button" aria-hidden="true">
+          <span class="sprite-window"></span>
+        </div>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
