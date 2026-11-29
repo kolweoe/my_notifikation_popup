@@ -27,13 +27,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
-      # The uploaded character.jpg contains PNG data; copy it with the correct extension.
-      - name: Prepare app icon source
-        shell: pwsh
-        run: Copy-Item public/character.jpg public/character.png
-
       - name: Generate Tauri icons
-        run: npx tauri icon public/character.png
+        run: npx tauri icon public/character.png --fit contain
 
       - name: Build Windows installer
         run: npm run tauri build
