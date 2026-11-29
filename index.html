@@ -8,19 +8,14 @@
   </head>
   <body>
     <main id="app" aria-label="Desktop companion">
-      <section class="companion" aria-live="polite">
-        <div class="drag-handle" data-tauri-drag-region title="Tarik bagian ini untuk memindahkan karakter">
-          <span data-tauri-drag-region></span>
-        </div>
+      <section class="companion">
+        <div class="drag-handle" data-tauri-drag-region title="Tarik untuk memindahkan karakter"></div>
         <button class="dismiss" id="dismiss" type="button" aria-label="Sembunyikan">×</button>
-        <div class="speech" id="speech">Hai! Aku siap menemanimu.</div>
-        <button class="character-button" id="character" type="button" aria-label="Ajak karakter berinteraksi">
-          <span class="character" aria-hidden="true"></span>
+        <button class="character-button" id="character" type="button" aria-label="Karakter companion">
+          <span class="sprite-window" aria-hidden="true">
+            <img class="sprite-sheet" src="/character.png" alt="" draggable="false" />
+          </span>
         </button>
-        <div class="actions" id="actions">
-          <button type="button" data-message="Semangat! Satu langkah kecil juga berarti.">Semangat</button>
-          <button type="button" data-message="Aku di sini kalau kamu butuh teman.">Sapa</button>
-        </div>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
