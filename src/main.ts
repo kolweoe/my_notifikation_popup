@@ -33,9 +33,3 @@ document.querySelector<HTMLElement>(".drag-handle")?.addEventListener("pointerdo
     // Browser preview does not expose native window dragging.
   }
 });
-
-// The sprite is animated only while the companion window is visible.
-const visibilityObserver = new MutationObserver(() => {
-  document.body.classList.toggle("is-hidden", document.body.classList.contains("is-hidden"));
-});
-visibilityObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
