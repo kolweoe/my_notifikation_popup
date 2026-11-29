@@ -8,27 +8,51 @@
 html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
 body { user-select: none; }
 .companion {
-  position: relative; width: 100%; height: 100%; min-height: 220px;
+  position: relative; width: 100%; height: 100%; min-height: 280px;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  padding: 18px 18px 12px; gap: 8px;
+  padding: 25px 14px 12px; gap: 5px;
 }
+.drag-handle {
+  position: absolute; top: 7px; left: calc(50% - 20px); width: 40px; height: 12px;
+  display: grid; place-items: center; cursor: grab; opacity: .5;
+}
+.drag-handle span { width: 22px; height: 4px; border-radius: 4px; background: #fff; }
 .speech {
-  position: relative; max-width: 260px; padding: 11px 15px; border-radius: 16px;
-  background: rgba(25, 29, 43, .96); color: #fff; font-size: 13px; line-height: 1.4;
-  text-align: center; box-shadow: 0 8px 28px #0003;
+  position: relative; z-index: 3; max-width: 270px; padding: 9px 13px; border-radius: 14px;
+  background: rgba(25, 29, 43, .94); color: #fff; font-size: 12px; line-height: 1.35;
+  text-align: center; box-shadow: 0 6px 22px #0003;
 }
-.speech::after { content: ""; position: absolute; bottom: -6px; left: calc(50% - 6px); width: 12px; height: 12px; background: inherit; transform: rotate(45deg); }
-.character-button { border: 0; padding: 0; background: transparent; cursor: pointer; width: 132px; height: 126px; }
-.character { position: relative; display: block; width: 112px; height: 120px; margin: auto; filter: drop-shadow(0 8px 10px #0003); }
-.face { position: absolute; z-index: 2; top: 15px; left: 12px; width: 88px; height: 77px; border-radius: 48% 48% 44% 44%; background: #f5c99c; border: 3px solid #744c48; }
-.ear { position: absolute; z-index: 1; top: 7px; width: 27px; height: 34px; background: #f5c99c; border: 3px solid #744c48; border-radius: 70% 70% 25% 25%; }
-.ear-left { left: 12px; transform: rotate(-25deg); } .ear-right { right: 12px; transform: rotate(25deg); }
-.eye { position: absolute; top: 30px; width: 7px; height: 10px; border-radius: 50%; background: #45323b; }
-.eye-left { left: 23px; } .eye-right { right: 23px; }
-.mouth { position: absolute; left: 39px; top: 48px; width: 10px; height: 6px; border-bottom: 2px solid #9b5556; border-radius: 50%; }
-.body { position: absolute; bottom: 0; left: 18px; width: 76px; height: 43px; border: 3px solid #744c48; border-radius: 42px 42px 20px 20px; background: #9b8cf5; }
-.actions { display: flex; gap: 8px; }
-.actions button { border: 1px solid #ffffff2c; border-radius: 999px; padding: 7px 12px; color: #f8fafc; background: #24283a; font-size: 11px; cursor: pointer; }
+.speech::after { content: ""; position: absolute; bottom: -5px; left: calc(50% - 5px); width: 10px; height: 10px; background: inherit; transform: rotate(45deg); }
+.character-button {
+  border: 0; padding: 0; background: transparent; cursor: pointer;
+  width: 172px; height: 192px; flex: 0 0 192px; outline-offset: 2px;
+}
+.character {
+  display: block; width: 172px; height: 192px; margin: auto;
+  background-image: url("/characters/idle-spritesheet.png");
+  background-repeat: no-repeat; background-size: 688px 384px;
+  image-rendering: pixelated; animation: idle 1.44s steps(1, end) infinite;
+  filter: drop-shadow(0 5px 5px #0002);
+}
+@keyframes idle {
+  0%, 12.49% { background-position: 0 0; }
+  12.5%, 24.99% { background-position: -172px 0; }
+  25%, 37.49% { background-position: -344px 0; }
+  37.5%, 49.99% { background-position: -516px 0; }
+  50%, 62.49% { background-position: 0 -192px; }
+  62.5%, 74.99% { background-position: -172px -192px; }
+  75%, 87.49% { background-position: -344px -192px; }
+  87.5%, 100% { background-position: -516px -192px; }
+}
+.actions { display: flex; gap: 7px; }
+.actions button {
+  border: 1px solid #ffffff2c; border-radius: 999px; padding: 7px 12px;
+  color: #f8fafc; background: #24283a; font-size: 11px; cursor: pointer;
+}
 .actions button:hover { background: #383d56; }
-.dismiss { position: absolute; top: 8px; right: 10px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: #202437; color: white; font-size: 18px; cursor: pointer; }
+.dismiss {
+  position: absolute; top: 6px; right: 9px; z-index: 4; width: 25px; height: 25px;
+  border: 0; border-radius: 50%; background: #202437; color: white; font-size: 18px; cursor: pointer;
+}
 .is-hidden { display: none; }
+@media (prefers-reduced-motion: reduce) { .character { animation: none; } }
