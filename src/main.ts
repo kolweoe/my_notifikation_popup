@@ -1,6 +1,5 @@
 import "./style.css";
 import { invoke } from "@tauri-apps/api/core";
-import { getCurrentWindow } from "@tauri-apps/api/window";
 
 const character = document.querySelector<HTMLButtonElement>("#character");
 const speech = document.querySelector<HTMLDivElement>("#speech");
@@ -22,14 +21,5 @@ dismiss?.addEventListener("click", async () => {
     await invoke("hide_companion");
   } catch {
     document.body.classList.add("is-hidden");
-  }
-});
-
-// Drag from the small handle so clicking the character remains an interaction.
-document.querySelector<HTMLElement>(".drag-handle")?.addEventListener("pointerdown", async () => {
-  try {
-    await getCurrentWindow().startDragging();
-  } catch {
-    // Browser preview does not expose native window dragging.
   }
 });
